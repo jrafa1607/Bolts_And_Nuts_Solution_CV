@@ -1,65 +1,101 @@
-### 🔩 Bolts & Nuts - A CV Inspection System
+# 🔩 Bolts & Nuts: Automated Visual Inspection
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-green?logo=opencv)](https://opencv.org/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jrafa1607/Bolts_And_Nuts_Solution_CV/tests.yml?label=Tests&style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/jrafa1607/Bolts_And_Nuts_Solution_CV/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![Open in Colab](https://img.shields.io/badge/Open%20in-Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/jrafa1607/Bolts_And_Nuts_Solution_CV/blob/main/FullSolution_Bolts_Nuts.ipynb)
 
-#### 📝 Project Description
-**Bolts & Nuts**, a manufacturer of metal components, aims to optimize its semi-automated packaging process. Currently, human errors caused by visual fatigue lead to packages with incorrect counts. This project proposes an **Automated Visual Inspection System** using Computer Vision to ensure final product quality.
+*Computer vision quality check that counts bolts and nuts in a photo of each packaged set, approves or rejects it, and reports exactly which items are missing or extra.*
 
----
-
-#### 🎯 Objectives
-The system is designed to automatically validate the contents of packages on a specific production line, adhering to the following rules:
-
-- [x] **Quality Standard:** Each set must contain exactly **10 bolts** and **10 nuts**.
-- [x] **Image Processing:** RGB image capture and analysis for object detection.
-- [x] **Immediate Feedback:** Issuance of status (**Approved/Rejected**) after analysis.
-- [x] **Error Reporting:** If rejected, the system indicates exactly how many items are missing or extra.
+![Inspection samples](Attachments/inspection_samples.jpg)
 
 ---
 
-#### 📸 Sample Analyzed Set
-<img src="https://github.com/jrafa1607/Bolts_And_Nuts_Solution_CV/blob/main/Attachments/Analyzed%20Set%20(Sample).jpg">
+#### 📝 Problem
 
-#### 📋 Reference Key (Test Data)
-The table below presents the expected results for each image analyzed, including the count of bolts, nuts, and the calculated OTSU threshold value.
+**Bolts & Nuts**, a manufacturer of metal parts, packs sets that must contain exactly **10 bolts and 10 nuts**. In the semi-automated line, visual fatigue lets incomplete sets reach customers. The inspection step must:
 
-| Image | Bolts | Nuts | OTSU Threshold |
-| :--- | :---: | :---: | :---: |
-| Image 01 | 10 | 10 | 163.0 |
-| Image 02 | 10 | 10 | 184.0 |
-| Image 03 | 10 | 10 | 160.0 |
-| Image 04 | 5 | 10 | 142.0 |
-| Image 05 | 9 | 9 | 154.0 |
-| Image 06 | 10 | 10 | 177.0 |
-| Image 07 | 7 | 10 | 185.0 |
-| Image 08 | 7 | 10 | 136.0 |
-| Image 09 | 10 | 10 | 167.0 |
-| Image 10 | 10 | 9 | 180.0 |
-| Image 11 | 10 | 0 | 142.0 |
-| Image 12 | 10 | 10 | 168.0 |
-| Image 13 | 10 | 9 | 144.0 |
-| Image 14 | 10 | 10 | 165.0 |
-| Image 15 | 9 | 10 | 138.0 |
-| Image 16 | 0 | 10 | 146.0 |
-| Image 17 | 7 | 7 | 143.0 |
-| Image 18 | 10 | 10 | 139.0 |
-| Image 19 | 7 | 9 | 143.0 |
-| Image 20 | 10 | 10 | 164.0 |
+| Requirement | How it is met |
+| --- | --- |
+| Count bolts and nuts | Segmentation and shape classification |
+| Approve or reject the set | Exact match with 10 + 10 |
+| Explain a rejection | Lists missing **and** extra items |
+| Work under real lighting | Top-hat removes glare and shadows |
 
 ---
 
-#### 🛠 Technologies Used
-* **Language:** Python
-* **Main Library:** OpenCV
-* **Concepts:** Segmentation, Contour Detection, Thresholding.
+#### ⚙️ Pipeline
+
+| Step | Technique | Why |
+| --- | --- | --- |
+| 1. Background | White top-hat (31 px) | Removes glare and shadows |
+| 2. Segmentation | Otsu, opening, closing | Automatic, noise-free |
+| 3. Measurement | Minimum-area rectangle | Length, width, and area per part |
+| 4. Classification | Length / width ≥ 2 → bolt | Independent of camera distance |
+| 5. Cleanup | Drop small fragments | Ignores reflections and specks |
+| 6. Validation | Compare with 10 + 10 | Missing and extra items |
+
+---
+
+#### 📊 Results
+
+`Dataset/labels.csv` holds the manually labeled count of each image. The pipeline matches **20 of 20** images; the first version of this project, based on fixed pixel-area ranges, matched **14 of 20**.
+
+| Image | Expected (bolts / nuts) | Detected | Decision |
+| --- | :---: | :---: | --- |
+| img01.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img02.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img03.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img04.jpg | 5 / 10 | 5 / 10 | ❌ 5 bolt(s) missing |
+| img05.jpg | 9 / 9 | 9 / 9 | ❌ 1 bolt(s) missing, 1 nut(s) missing |
+| img06.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img07.jpg | 7 / 10 | 7 / 10 | ❌ 3 bolt(s) missing |
+| img08.jpg | 7 / 10 | 7 / 10 | ❌ 3 bolt(s) missing |
+| img09.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img10.jpg | 10 / 9 | 10 / 9 | ❌ 1 nut(s) missing |
+| img11.jpg | 10 / 0 | 10 / 0 | ❌ 10 nut(s) missing |
+| img12.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img13.jpg | 10 / 9 | 10 / 9 | ❌ 1 nut(s) missing |
+| img14.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img15.jpg | 9 / 10 | 9 / 10 | ❌ 1 bolt(s) missing |
+| img16.jpg | 0 / 10 | 0 / 10 | ❌ 10 bolt(s) missing |
+| img17.jpg | 7 / 7 | 7 / 7 | ❌ 3 bolt(s) missing, 3 nut(s) missing |
+| img18.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+| img19.jpg | 7 / 9 | 7 / 9 | ❌ 3 bolt(s) missing, 1 nut(s) missing |
+| img20.jpg | 10 / 10 | 10 / 10 | ✅ Approved |
+
+> [!NOTE]
+> The parameters were chosen on these 20 images, so 20/20 is not an accuracy estimate for new photos. The tests check that nearby values give the same results; new images from the line are needed for a real validation.
+
+---
+
+#### 🚀 How to Run
+
+| Option | Command |
+| --- | --- |
+| Google Colab | Click the **Open in Colab** badge and run `Runtime > Run all` |
+| All images | `python inspection.py` |
+| One image | `python inspection.py Dataset/img04.jpg` |
+| Annotated output | `python inspection.py --annotate output/` |
+| Tests | `pytest` |
+
+Install the dependencies with `pip install -r requirements.txt`. The CI runs the 43 tests and executes the notebook on every push.
+
+---
+
+#### 🗂️ Repository
+
+| Path | Content |
+| --- | --- |
+| `inspection.py` | Pipeline and command-line tool |
+| `FullSolution_Bolts_Nuts.ipynb` | Step-by-step explanation with outputs |
+| `Dataset/` | 20 images and `labels.csv` |
+| `tests/` | Regression and robustness tests |
 
 ---
 
 #### ⚖️ Intellectual Property (IP) Notice
-All source code, documentation, and research methodologies contained in this repository are the exclusive Intellectual Property of the author. All rights reserved. Use of this content for academic or professional purposes must include proper citation and attribution to the original research.
 
-**Copyright © 2026 João Rafael.**
+All source code, documentation, and research methodologies contained in this repository are the exclusive Intellectual Property of the author. All rights reserved. Use of this content for academic or professional purposes must include proper citation and attribution (see [`CITATION.cff`](CITATION.cff)).
 
----
+**Copyright © 2026 [João Rafael](https://www.linkedin.com/in/jrafa1607/).**

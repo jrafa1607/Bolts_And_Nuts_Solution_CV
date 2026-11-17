@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Bolts & Nuts: Automated Visual Inspection with OpenCV"
+abstract: "Classical computer vision pipeline that counts bolts and nuts in photos of packaged sets, approves or rejects each set, and reports missing and extra items. It uses a white top-hat transform, Otsu thresholding, and shape-based classification, with regression tests on 20 labeled images."
+type: software
+authors:
+  - family-names: "Evangelista"
+    given-names: "João Rafael Gonçalves"
+    orcid: "https://orcid.org/0000-0003-3541-8354"
+version: "2.0.0"
+date-released: "2026-11-17"
+url: "https://github.com/jrafa1607/Bolts_And_Nuts_Solution_CV"
+repository-code: "https://github.com/jrafa1607/Bolts_And_Nuts_Solution_CV"
+keywords:
+  - computer-vision
+  - opencv
+  - visual-inspection
+  - quality-control
+  - image-segmentation
+  - morphology
