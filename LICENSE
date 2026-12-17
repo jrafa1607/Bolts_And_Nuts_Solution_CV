@@ -1,0 +1,29 @@
+Copyright (c) 2026 João Rafael Gonçalves Evangelista
+
+Bolts & Nuts: Automated Visual Inspection with OpenCV
+https://github.com/jrafa1607/Bolts_And_Nuts_Solution_CV
+
+This work (source code, notebook, tests and documentation) is licensed under
+the Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format.
+  - Adapt: remix, transform, and build upon the material.
+
+Under the following terms:
+  - Attribution: you must give appropriate credit, provide a link to the
+    license, and indicate if changes were made (see CITATION.cff).
+  - NonCommercial: you may not use the material for commercial purposes
+    without prior written permission from the author.
+
+The problem statement and the images in Dataset/ come from a PhD course in the
+Graduate Program in Informatics and Knowledge Management (PPGI) at UNINOVE and
+are used for education and research.
+
+No warranties are given. The material is provided "as is".
+
+Full legal code:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+SPDX-License-Identifier: CC-BY-NC-4.0

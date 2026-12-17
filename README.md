@@ -94,8 +94,10 @@ Install the dependencies with `pip install -r requirements.txt`. The CI runs the
 
 ---
 
-#### ⚖️ Intellectual Property (IP) Notice
+#### ⚖️ License
 
-All source code, documentation, and research methodologies contained in this repository are the exclusive Intellectual Property of the author. All rights reserved. Use of this content for academic or professional purposes must include proper citation and attribution (see [`CITATION.cff`](CITATION.cff)).
+This work is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt it for non-commercial purposes, such as study, teaching and research, as long as you give appropriate credit (see [`CITATION.cff`](CITATION.cff)). Commercial use requires prior written permission from the author. See [`LICENSE`](LICENSE).
 
-**Copyright © 2026 [João Rafael](https://www.linkedin.com/in/jrafa1607/).**
+The problem statement and the 20 images in `Dataset/` come from a PhD course in the Graduate Program in Informatics and Knowledge Management (PPGI) at UNINOVE and are used here for education and research.
+
+**Copyright © 2026 [João Rafael Gonçalves Evangelista](https://www.linkedin.com/in/jrafa1607/).**
